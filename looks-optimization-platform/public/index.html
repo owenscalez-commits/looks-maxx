@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Optimization Platform - Scientific Self-Improvement</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p>Initializing Optimization Protocol...</p>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div id="app" class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h1 class="logo">OPTIMIZE<span class="accent">.</span></h1>
+                <button class="menu-toggle" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+
+            <ul class="nav-menu">
+                <li class="nav-item active" data-page="dashboard">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    <span>Dashboard</span>
+                </li>
+                <li class="nav-item" data-page="scan">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                        <circle cx="12" cy="13" r="4"></circle>
+                    </svg>
+                    <span>Face Scan</span>
+                </li>
+                <li class="nav-item" data-page="plan">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                        <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                    </svg>
+                    <span>30-Day Plan</span>
+                </li>
+                <li class="nav-item" data-page="checkin">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <polyline points="9 11 12 14 22 4"></polyline>
+                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                    </svg>
+                    <span>Daily Check-In</span>
+                </li>
+                <li class="nav-item" data-page="tracker">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <line x1="12" y1="1" x2="12" y2="23"></line>
+                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                    </svg>
+                    <span>Habit Tracker</span>
+                </li>
+                <li class="nav-item" data-page="progress">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                        <polyline points="21 15 16 10 5 21"></polyline>
+                    </svg>
+                    <span>Progress Gallery</span>
+                </li>
+                <li class="nav-item" data-page="analytics">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <line x1="18" y1="20" x2="18" y2="10"></line>
+                        <line x1="12" y1="20" x2="12" y2="4"></line>
+                        <line x1="6" y1="20" x2="6" y2="14"></line>
+                    </svg>
+                    <span>Analytics</span>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="user-streak">
+                    <div class="streak-icon">🔥</div>
+                    <div class="streak-info">
+                        <p class="streak-label">Current Streak</p>
+                        <p class="streak-count" id="streakCount">0 Days</p>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <div class="content-wrapper">
+                <!-- Dashboard Page -->
+                <div id="dashboardPage" class="page active">
+                    <header class="page-header">
+                        <div>
+                            <h2 class="page-title">Dashboard</h2>
+                            <p class="page-subtitle">Your optimization journey overview</p>
+                        </div>
+                        <div class="header-actions">
+                            <div class="level-badge">
+                                <span class="level-label">Level</span>
+                                <span class="level-number" id="userLevel">1</span>
+                            </div>
+                        </div>
+                    </header>
+
+                    <div class="dashboard-grid">
+                        <!-- Optimization Score Card -->
+                        <div class="card score-card">
+                            <h3 class="card-title">Optimization Score</h3>
+                            <div class="score-display">
+                                <div class="circular-progress" data-progress="0">
+                                    <svg class="progress-ring" width="200" height="200">
+                                        <circle class="progress-ring-circle-bg" cx="100" cy="100" r="85"></circle>
+                                        <circle class="progress-ring-circle" cx="100" cy="100" r="85"></circle>
+                                    </svg>
+                                    <div class="progress-value">
+                                        <span id="currentScore">--</span>
+                                        <span class="score-max">/100</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="score-projection">
+                                <p class="projection-label">30-Day Projection</p>
+                                <p class="projection-value" id="projectedScore">--</p>
+                            </div>
+                        </div>
+
+                        <!-- Quick Stats -->
+                        <div class="card stats-card">
+                            <h3 class="card-title">Quick Stats</h3>
+                            <div class="stats-grid">
+                                <div class="stat-item">
+                                    <div class="stat-icon">💪</div>
+                                    <div class="stat-details">
+                                        <p class="stat-label">XP Points</p>
+                                        <p class="stat-value" id="xpPoints">0</p>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-icon">🎯</div>
+                                    <div class="stat-details">
+                                        <p class="stat-label">Daily Completion</p>
+                                        <p class="stat-value" id="dailyCompletion">0%</p>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-icon">📊</div>
+                                    <div class="stat-details">
+                                        <p class="stat-label">Week Progress</p>
+                                        <p class="stat-value" id="weekProgress">Week 1</p>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-icon">🏆</div>
+                                    <div class="stat-details">
+                                        <p class="stat-label">Badges Earned</p>
+                                        <p class="stat-value" id="badgesEarned">0</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Category Breakdown -->
+                        <div class="card category-card">
+                            <h3 class="card-title">Category Breakdown</h3>
+                            <div class="category-list" id="categoryList">
+                                <div class="category-placeholder">
+                                    <p>Complete your first face scan to see detailed breakdown</p>
+                                    <button class="btn btn-primary" onclick="navigateTo('scan')">Start Face Scan</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Today's Focus -->
+                        <div class="card focus-card">
+                            <h3 class="card-title">Today's Focus</h3>
+                            <div class="focus-list" id="todayFocus">
+                                <div class="focus-item">
+                                    <input type="checkbox" id="focus1" class="focus-checkbox">
+                                    <label for="focus1">Complete morning skincare routine</label>
+                                </div>
+                                <div class="focus-item">
+                                    <input type="checkbox" id="focus2" class="focus-checkbox">
+                                    <label for="focus2">Drink 2L water</label>
+                                </div>
+                                <div class="focus-item">
+                                    <input type="checkbox" id="focus3" class="focus-checkbox">
+                                    <label for="focus3">15 min posture exercises</label>
+                                </div>
+                                <div class="focus-item">
+                                    <input type="checkbox" id="focus4" class="focus-checkbox">
+                                    <label for="focus4">8 hours sleep target</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Achievements -->
+                        <div class="card achievements-card">
+                            <h3 class="card-title">Recent Achievements</h3>
+                            <div class="achievement-list" id="achievementList">
+                                <div class="achievement-placeholder">
+                                    <p>Start your journey to unlock achievements</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Face Scan Page -->
+                <div id="scanPage" class="page">
+                    <header class="page-header">
+                        <div>
+                            <h2 class="page-title">Face Scan Analysis</h2>
+                            <p class="page-subtitle">Upload photos for AI-powered optimization analysis</p>
+                        </div>
+                    </header>
+
+                    <div class="scan-container">
+                        <div class="card upload-card">
+                            <h3 class="card-title">Upload Photos</h3>
+
+                            <div class="upload-grid">
+                                <div class="upload-zone" id="frontUpload">
+                                    <input type="file" id="frontImage" accept="image/*" hidden>
+                                    <div class="upload-placeholder">
+                                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                            <polyline points="17 8 12 3 7 8"></polyline>
+                                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                                        </svg>
+                                        <p class="upload-label">Front-Facing Photo</p>
+                                        <p class="upload-hint">Required • Click to upload</p>
+                                    </div>
+                                    <img class="upload-preview" id="frontPreview" style="display:none;">
+                                </div>
+
+                                <div class="upload-zone" id="sideUpload">
+                                    <input type="file" id="sideImage" accept="image/*" hidden>
+                                    <div class="upload-placeholder">
+                                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                            <polyline points="17 8 12 3 7 8"></polyline>
+                                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                                        </svg>
+                                        <p class="upload-label">Side Profile Photo</p>
+                                        <p class="upload-hint">Optional • Click to upload</p>
+                                    </div>
+                                    <img class="upload-preview" id="sidePreview" style="display:none;">
+                                </div>
+                            </div>
+
+                            <div class="profile-form">
+                                <h4 class="form-section-title">Profile Information</h4>
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label for="age">Age</label>
+                                        <input type="number" id="age" placeholder="25" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="sex">Sex</label>
+                                        <select id="sex" required>
+                                            <option value="">Select</option>
+                                            <option value="male">Male</option>
+                                            <option value="female">Female</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="height">Height (cm)</label>
+                                        <input type="number" id="height" placeholder="175" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="weight">Weight (kg)</label>
+                                        <input type="number" id="weight" placeholder="75" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="bodyFat">Body Fat %</label>
+                                        <input type="number" id="bodyFat" placeholder="18" step="0.1" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="sleepHours">Sleep Hours</label>
+                                        <input type="number" id="sleepHours" placeholder="7" step="0.5" required>
+                                    </div>
+                                </div>
+
+                                <h4 class="form-section-title">Additional Details</h4>
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label for="fitnessLevel">Fitness Level</label>
+                                        <select id="fitnessLevel">
+                                            <option value="beginner">Beginner</option>
+                                            <option value="intermediate">Intermediate</option>
+                                            <option value="advanced">Advanced</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="waterIntake">Water Intake (L/day)</label>
+                                        <input type="number" id="waterIntake" placeholder="2.5" step="0.1">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="dietPreference">Diet Preference</label>
+                                        <select id="dietPreference">
+                                            <option value="standard">Standard</option>
+                                            <option value="vegetarian">Vegetarian</option>
+                                            <option value="vegan">Vegan</option>
+                                            <option value="keto">Keto</option>
+                                            <option value="paleo">Paleo</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="timeAvailable">Time Available (min/day)</label>
+                                        <input type="number" id="timeAvailable" placeholder="45">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="goal">Primary Goal</label>
+                                        <select id="goal">
+                                            <option value="lean">Lean Aesthetic</option>
+                                            <option value="athletic">Athletic Build</option>
+                                            <option value="professional">Professional Glow-Up</option>
+                                            <option value="confidence">Confidence Upgrade</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-primary btn-large" id="analyzeFaceBtn">
+                                <span>Analyze & Generate Plan</span>
+                                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- Analysis Results -->
+                        <div class="card analysis-results" id="analysisResults" style="display:none;">
+                            <h3 class="card-title">Analysis Results</h3>
+                            <div id="analysisContent"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 30-Day Plan Page -->
+                <div id="planPage" class="page">
+                    <header class="page-header">
+                        <div>
+                            <h2 class="page-title">Your 30-Day Optimization Plan</h2>
+                            <p class="page-subtitle">Personalized roadmap to your best self</p>
+                        </div>
+                    </header>
+
+                    <div class="plan-container" id="planContainer">
+                        <div class="plan-placeholder">
+                            <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                            </svg>
+                            <h3>No Plan Generated Yet</h3>
+                            <p>Complete your face scan to generate a personalized 30-day optimization plan</p>
+                            <button class="btn btn-primary" onclick="navigateTo('scan')">Start Face Scan</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Other pages placeholders -->
+                <div id="checkinPage" class="page">
+                    <header class="page-header">
+                        <h2 class="page-title">Daily Check-In</h2>
+                        <p class="page-subtitle">Track your daily progress</p>
+                    </header>
+                    <div class="card">
+                        <p>Daily check-in system - Coming soon with full implementation</p>
+                    </div>
+                </div>
+
+                <div id="trackerPage" class="page">
+                    <header class="page-header">
+                        <h2 class="page-title">Habit Tracker</h2>
+                        <p class="page-subtitle">Monitor your consistency</p>
+                    </header>
+                    <div class="card">
+                        <p>Habit tracking dashboard - Coming soon</p>
+                    </div>
+                </div>
+
+                <div id="progressPage" class="page">
+                    <header class="page-header">
+                        <h2 class="page-title">Progress Gallery</h2>
+                        <p class="page-subtitle">Visual transformation timeline</p>
+                    </header>
+                    <div class="card">
+                        <p>Progress photo gallery - Coming soon</p>
+                    </div>
+                </div>
+
+                <div id="analyticsPage" class="page">
+                    <header class="page-header">
+                        <h2 class="page-title">Analytics</h2>
+                        <p class="page-subtitle">Deep dive into your metrics</p>
+                    </header>
+                    <div class="card">
+                        <p>Advanced analytics dashboard - Coming soon</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Mobile Bottom Navigation -->
+        <nav class="mobile-nav">
+            <button class="mobile-nav-item active" data-page="dashboard">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+                <span>Dashboard</span>
+            </button>
+            <button class="mobile-nav-item" data-page="scan">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                    <circle cx="12" cy="13" r="4"></circle>
+                </svg>
+                <span>Scan</span>
+            </button>
+            <button class="mobile-nav-item" data-page="plan">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                    <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                </svg>
+                <span>Plan</span>
+            </button>
+            <button class="mobile-nav-item" data-page="analytics">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <line x1="18" y1="20" x2="18" y2="10"></line>
+                    <line x1="12" y1="20" x2="12" y2="4"></line>
+                    <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+                <span>Stats</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Disclaimer Modal -->
+    <div class="modal" id="disclaimerModal">
+        <div class="modal-content">
+            <h3>Important Disclaimer</h3>
+            <div class="disclaimer-text">
+                <p><strong>This program enhances lifestyle-driven factors.</strong></p>
+                <p>It does not change bone structure or guarantee specific aesthetic outcomes.</p>
+                <ul>
+                    <li>✓ Sustainable health improvements</li>
+                    <li>✓ Mental well-being focus</li>
+                    <li>✓ Confidence building through positive habits</li>
+                    <li>✓ Science-backed recommendations</li>
+                </ul>
+                <p>Results vary by individual. Consult healthcare professionals for medical concerns.</p>
+            </div>
+            <button class="btn btn-primary" id="acceptDisclaimer">I Understand</button>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
